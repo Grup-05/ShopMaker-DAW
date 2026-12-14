@@ -289,8 +289,8 @@ bash scripts/github/pre-pr-gate.sh --pre-pr
 | Arnés de pruebas | Vitest + React Testing Library + Playwright (`PBI-004`, consolidado) |
 | Comando de suite | `npm test` (unitarias, componente, contrato y arquitectura) y `npm run test:e2e` (E2E) |
 | Calidad estática | `npm run typecheck`, `npm run lint` y `npm run build` en verde |
-| Cobertura de criterios de aceptación | **100 %** de los criterios de aceptación de los Sprints S01 (`PBI-001`, `PBI-002`, `PBI-004`) y S02 (`PBI-003`, `PBI-005`, `PBI-006`) cubiertos por pruebas automatizadas |
-| Suite total consolidada | `npm test`: **119 tests en 23 archivos** (`PBI-001` a `PBI-006` y `PBI-009`); `npm run test:e2e`: **8 tests E2E** (4 × Chromium y Firefox) |
+| Cobertura de criterios de aceptación | **100 %** de los criterios de aceptación de S01 (`PBI-001`, `PBI-002`, `PBI-004`), S02 (`PBI-003`, `PBI-005`, `PBI-006`) y S03 (`PBI-007`, `PBI-008`, `PBI-009`) cubiertos por pruebas automatizadas |
+| Suite total consolidada | `npm test`: **155 tests en 30 archivos** (`PBI-001` a `PBI-009`); `npm run test:e2e`: **8 tests E2E** (4 × Chromium y Firefox) |
 | Tests flaky conocidos | Ninguno registrado (`0 %`) |
 
 La cobertura se mide por **criterios de aceptación cubiertos**, no por porcentaje de líneas. El objetivo es el 100 % de los criterios comprometidos en cada Sprint.

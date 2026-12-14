@@ -11,7 +11,7 @@ Estado de la guía en `develop`:
 | [3. Panel «Mis Sitios Web» y catálogo](#3-panel-mis-sitios-web-y-catálogo-pbi-006) | `PBI-006` | ✅ Disponible |
 | [4. Previsualización aislada y publicación](#4-previsualización-aislada-y-publicación-pbi-009) | `PBI-009` | ✅ Disponible |
 | [5. Editor visual por bloques](#5-editor-visual-por-bloques-pbi-008) | `PBI-008` | ✅ Disponible en PR `#83` |
-| 6. Módulos por manifiesto y compra simulada | `PBI-007` | ⏳ Pendiente |
+| 6. Módulos por manifiesto y compra simulada | `PBI-007` | ⏳ Preparada en esta rama; pendiente de integración |
 
 ---
 
@@ -67,7 +67,7 @@ npm run dev            # abre la URL que muestre Vite (normalmente http://localh
 3. **Crear sitio:** pulsa **Crear Nueva Web**; escribe un nombre (por ejemplo, `Mi Panadería`) y el campo **Subdominio simulado** se rellena solo con `mi-panaderia.shopmaker.local` mientras no lo edites a mano; elige categoría y pulsa **Crear sitio**. Prueba `Escape` para cerrar el modal y comprueba que con `Tab` el foco no sale del diálogo.
 4. **Catálogo de Módulos:** usa el buscador («Buscar módulos por nombre o descripción…») y los filtros de categoría (indican su estado con `aria-pressed`).
 
-> ⚠️ **Limitación actual:** el botón **Instalar** del catálogo todavía **no está conectado** a ninguna acción (la compra/activación por sitio llega con `PBI-007`). Para probar el editor con módulos instalados antes de `PBI-007`, ver el truco de la sección 5 (cuando se fusione `PBI-008`).
+> La compra/activación por sitio está disponible desde la ficha de cada módulo; sigue los pasos de la sección 6.
 
 ---
 
@@ -94,7 +94,7 @@ npm run dev            # abre la URL que muestre Vite (normalmente http://localh
    - Comprueba en la barra superior el indicador accesible **Borrador guardado automáticamente**.
    - **Recarga la página (`F5`)** o pulsa **← Volver al Dashboard** y vuelve a entrar en **Editar**: todos tus bloques y textos se recuperan intactos desde `localStorage`.
 6. **Previsualización desde el editor:** pulsa **Previsualizar Web** arriba a la derecha para abrir el visor aislado `<iframe sandbox="">` con tus bloques actuales y alternar entre **Móvil (360px)**, **Tablet (768px)** y **Escritorio (1280px)**.
-7. *(Opcional — probar bloques de módulos instalados antes de `PBI-007`):* hasta que `PBI-007` conecte el botón «Instalar» del catálogo, puedes simular un módulo instalado en `site-demo-01` ejecutando en la consola (`F12`):
+7. *(Opcional — preparar un módulo instalado para probar el editor):* puedes simular un módulo instalado en `site-demo-01` ejecutando en la consola (`F12`):
    ```js
    const s = JSON.parse(localStorage.getItem('shopmaker.mock.state.v1'));
    s.installedModulesBySite['site-demo-01'] = ['mod-ecommerce-cart'];
@@ -102,6 +102,35 @@ npm run dev            # abre la URL que muestre Vite (normalmente http://localh
    location.reload();
    ```
    Al recargar `/editor/site-demo-01`, verás **+ Carrito E-commerce** bajo **Módulos instalados** en la paleta izquierda y podrás añadirlo al lienzo.
+
+---
+
+## 6. Módulos por manifiesto y compra simulada (`PBI-007`)
+
+1. Inicia sesión con la cuenta demo y abre **Catálogo de Módulos** desde el Dashboard.
+2. **Añadir un módulo:** pulsa **+ Añadir Módulo a la Tienda**. Puedes completar el formulario o importar este manifiesto de ejemplo:
+   ```json
+   {
+     "id": "mod-reservas-json",
+     "name": "Reservas Online",
+     "description": "Gestión de reservas para el sitio web.",
+     "category": "general",
+     "version": "1.0.0",
+     "price": 0,
+     "permissions": ["read:site"],
+     "blockTemplate": {
+       "title": "Reservar ahora",
+       "content": "Completa el formulario de reserva."
+     }
+   }
+   ```
+   - En el área **Manifiesto JSON**, pega el objeto declarativo. `id`, `name`, `description`, `category` y `version` son obligatorios; `price`, `permissions`, `icon` y `blockTemplate` son opcionales.
+   - Pulsa **Cargar manifiesto JSON**. Si es válido, se anuncia **Manifiesto JSON válido cargado. Revisa los datos y pulsa «Registrar módulo».** y sus campos se copian al formulario.
+   - Revisa los datos y pulsa **Registrar módulo**. El nuevo módulo aparece en el catálogo y se conserva al recargar la página.
+3. **Prueba de rechazo seguro:** importa otro manifiesto que incluya `<script>alert(1)</script>` en `description`. Debe mostrarse una alerta con el error de patrones inseguros; el manifiesto no se registra ni se ejecuta.
+4. **Ficha del módulo:** en una tarjeta pulsa **Ver detalle / Instalar**. La ficha muestra descripción, versión, precio simulado, permisos requeridos y el selector **Sitio web destino**.
+5. Elige un sitio y pulsa **Comprar y activar módulo** para un módulo de pago o **Activar gratis** para uno gratuito. Tras la confirmación accesible, cambia de sitio y comprueba que la activación se limita al sitio seleccionado. Si ya está instalado, aparece **Ya instalado en este sitio**.
+6. La compra es simulada: no se solicitan datos de pago ni se procesa dinero real.
 
 ---
 
