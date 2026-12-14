@@ -29,11 +29,14 @@ export function ModuleCard({ module, onInstall }: ModuleCardProps) {
         <button
           type="button"
           className="module-card__status-btn"
-          aria-label={isInstalled ? `${module.name} ya instalado` : `Instalar ${module.name}`}
-          disabled={isInstalled}
+          aria-label={
+            isInstalled
+              ? `Ver detalle de ${module.name} (instalado)`
+              : `Ver detalle e instalar ${module.name}`
+          }
           onClick={() => onInstall?.(module)}
         >
-          {isInstalled ? 'Instalado' : 'Instalar'}
+          {isInstalled ? 'Instalado · Ver' : 'Ver detalle / Instalar'}
         </button>
       </div>
     </article>
