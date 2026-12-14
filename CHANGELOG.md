@@ -9,6 +9,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 ## [Unreleased]
 
 ### Added
+- Tienda de módulos ampliada con alta de manifiestos declarativos por formulario o JSON, validación de esquema y permisos permitidos, ficha de detalle y activación simulada por sitio; incluye estados de error/reintento y persistencia en el adaptador mock (`PBI-007` `#80`, `T01`–`T06` `#67`–`#72`).
 - Motor de edición visual de páginas web por bloques (`/editor/:siteId`) con paleta de bloques estructurales (`hero`, `text`, `features`, `footer`) y módulos instalados, operaciones inmutables en el lienzo (reordenación arriba/abajo, duplicación y eliminación con confirmación accesible), inspector lateral de propiedades en tiempo real y autoguardado persistente de borradores (`getSiteDraft`, `saveSiteDraft`, `getInstalledModules`, `registerModule`) con indicador `role="status"` (`aria-live="polite"`) e integración con previsualización aislada (`PBI-008` `#79`, `T01`–`T06` `#61`–`#66`).
 - 10 nuevas pruebas unitarias, de componente e integración para el editor de webs en `tests/unit/editor/` (`editorBlocks.test.ts`, `EditorPage.test.tsx`, `editorAutosave.test.tsx`).
 - Motor de renderizado sanitizado *mobile-first* (`htmlSanitizer.ts`, `siteRenderer.ts`), visor de previsualización aislada multi-dispositivo `<iframe sandbox="">` (`SitePreviewModal`, `360px` / `768px` / `1280px`) y flujo de publicación de sitios (`publishSite`) con12 pruebas automatizadas en `tests/unit/preview/` (`PBI-009` `#81`, `T01`–`T06` `#73`–`#78`, PR `#82`).

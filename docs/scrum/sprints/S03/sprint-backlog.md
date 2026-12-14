@@ -49,12 +49,12 @@
 
 | ID | Tarea | Tipo | Responsable | Estimación | Depende de | Estado | Issue |
 |---|---|---|---|---|---|---|---|
-| `PBI-007-T01` | Redactar spec funcional, plan técnico y matriz de manifiestos y compra simulada | Spec | Dev B (`@Tarrant15`) | 4 h | — | Por hacer | `#67` |
-| `PBI-007-T02` | Test rojo: validador de manifiestos de módulos y modal de creación para la tienda | Test | Dev B (`@Tarrant15`) | 4 h | `PBI-007-T01` | Por hacer | `#68` |
-| `PBI-007-T03` | Implementar validador de manifiestos y asistente accesible «Añadir Módulo a la Tienda» | Código | Dev B (`@Tarrant15`) | 5 h | `PBI-007-T02` | Por hacer | `#69` |
-| `PBI-007-T04` | Test rojo: ficha de detalle de módulo y flujo de compra/activación simulada por sitio | Test | Dev B (`@Tarrant15`) | 4 h | `PBI-007-T01` | Por hacer | `#70` |
-| `PBI-007-T05` | Implementar ficha de detalle, selector de sitio destino y compra simulada con `useModulePurchase` | Código | Dev B (`@Tarrant15`) | 6 h | `PBI-007-T04` | Por hacer | `#71` |
-| `PBI-007-T06` | Documentar esquema de manifiestos de módulos y registrar evidencia TDD de `PBI-007` | Docs | Dev B (`@Tarrant15`) | 3 h | `PBI-007-T03`, `PBI-007-T05` | Por hacer | `#72` |
+| `PBI-007-T01` | Redactar spec funcional, plan técnico y matriz de manifiestos y compra simulada | Spec | Dev B (`@Tarrant15`) | 4 h | — | Hecho local (sin commit) | `#67` |
+| `PBI-007-T02` | Test rojo: validador de manifiestos de módulos y modal de creación para la tienda | Test | Dev B (`@Tarrant15`) | 4 h | `PBI-007-T01` | Hecho local (sin commit) | `#68` |
+| `PBI-007-T03` | Implementar validador de manifiestos y asistente accesible «Añadir Módulo a la Tienda» | Código | Dev B (`@Tarrant15`) | 5 h | `PBI-007-T02` | Hecho local (sin commit) | `#69` |
+| `PBI-007-T04` | Test rojo: ficha de detalle de módulo y flujo de compra/activación simulada por sitio | Test | Dev B (`@Tarrant15`) | 4 h | `PBI-007-T01` | Hecho local (sin commit) | `#70` |
+| `PBI-007-T05` | Implementar ficha de detalle, selector de sitio destino y compra simulada con `useModulePurchase` | Código | Dev B (`@Tarrant15`) | 6 h | `PBI-007-T04` | Hecho local (sin commit) | `#71` |
+| `PBI-007-T06` | Documentar esquema de manifiestos de módulos y registrar evidencia TDD de `PBI-007` | Docs | Dev B (`@Tarrant15`) | 3 h | `PBI-007-T03`, `PBI-007-T05` | Documentación lista local; pre-PR pendiente | `#72` |
 
 ### PBI-009 — Motor de Renderizado Sanitizado, Previsualización Aislada (`iframe sandbox`) y Publicación (`#81` · `@Fernis23228` · 26 h)
 
@@ -78,10 +78,10 @@
 | `[PBI-008][CA-01] editor-block-operations` | PBI-008 | CA-01 | Verde |
 | `[PBI-008][CA-02] editor-inspector-properties` | PBI-008 | CA-02 | Verde |
 | `[PBI-008][CA-03] editor-autosave-draft-recovery` | PBI-008 | CA-03 | Verde |
-| `[PBI-007][CA-01] module-manifest-validation` | PBI-007 | CA-01 | Pendiente |
-| `[PBI-007][CA-02] create-store-module-modal` | PBI-007 | CA-02 | Pendiente |
-| `[PBI-007][CA-03] module-detail-view` | PBI-007 | CA-03 | Pendiente |
-| `[PBI-007][CA-04] simulated-module-purchase` | PBI-007 | CA-04 | Pendiente |
+| `[PBI-007][CA-01] module-manifest-validation` | PBI-007 | CA-01 | Verde |
+| `[PBI-007][CA-02] create-store-module-modal` | PBI-007 | CA-02 | Verde |
+| `[PBI-007][CA-03] module-detail-view` | PBI-007 | CA-03 | Verde |
+| `[PBI-007][CA-04] simulated-module-purchase` | PBI-007 | CA-04 | Verde |
 | `[PBI-009][CA-01] xss-content-sanitization` | PBI-009 | CA-01 | Verde (`PR #82`) |
 | `[PBI-009][CA-02] mobile-first-site-renderer` | PBI-009 | CA-02 | Verde (`PR #82`) |
 | `[PBI-009][CA-03] isolated-iframe-preview-viewports` | PBI-009 | CA-03 | Verde (`PR #82`) |

@@ -1,10 +1,19 @@
-import type { ModuleDto, ModulesApiPort } from '../../../domain/ports';
+import { useState } from 'react';
+import type {
+  ModuleDto,
+  ModuleManifestDto,
+  ModulesApiPort,
+  SitesApiPort,
+} from '../../../domain/ports';
+import { CreateModuleModal } from '../../modules/presentation/CreateModuleModal';
+import { ModuleDetailModal } from '../../modules/presentation/ModuleDetailModal';
 import { useCatalog } from '../application/useCatalog';
 import { ModuleCard } from './ModuleCard';
 import './CatalogView.css';
 
 export interface CatalogViewProps {
   readonly modulesApi?: ModulesApiPort;
+  readonly sitesApi?: SitesApiPort;
   readonly onInstallModule?: (module: ModuleDto) => void;
 }
 
@@ -18,6 +27,7 @@ const CATEGORIES = [
 
 export function CatalogView({
   modulesApi,
+  sitesApi,
   onInstallModule,
 }: CatalogViewProps) {
   const {
@@ -32,16 +42,57 @@ export function CatalogView({
     reload,
   } = useCatalog(modulesApi);
 
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [selectedModule, setSelectedModule] = useState<ModuleDto | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  const handleRegisterModule = async (
+    manifest: ModuleManifestDto,
+  ): Promise<ModuleDto> => {
+    if (!modulesApi?.registerModule) {
+      throw new Error(
+        'El adaptador actual de módulos no soporta el registro por manifiesto.',
+      );
+    }
+
+    const created = await modulesApi.registerModule(manifest);
+    await reload();
+    setStatusMessage(
+      `Módulo "${created.name}" registrado en la tienda correctamente.`,
+    );
+    return created;
+  };
+
   return (
     <section className="catalog-view" aria-labelledby="catalog-heading">
       <div className="catalog-view__header">
-        <h2 id="catalog-heading" className="catalog-view__title">
-          Catálogo de Módulos
-        </h2>
-        <p className="catalog-view__subtitle">
-          Descubre, amplía y potencia tu tienda o sitio web con extensiones oficiales.
-        </p>
+        <div className="catalog-view__header-text">
+          <h2 id="catalog-heading" className="catalog-view__title">
+            Catálogo de Módulos
+          </h2>
+          <p className="catalog-view__subtitle">
+            Descubre, amplía y potencia tu tienda o sitio web con extensiones oficiales.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className="catalog-view__add-btn"
+          onClick={() => setIsCreateModalOpen(true)}
+        >
+          + Añadir Módulo a la Tienda
+        </button>
       </div>
+
+      {statusMessage && (
+        <div
+          className="catalog-view__status-banner"
+          role="status"
+          aria-live="polite"
+        >
+          {statusMessage}
+        </div>
+      )}
 
       <div className="catalog-view__toolbar">
         <div className="catalog-view__search-wrapper">
@@ -122,11 +173,36 @@ export function CatalogView({
             <ModuleCard
               key={module.id}
               module={module}
-              onInstall={onInstallModule}
+              onInstall={(mod) => {
+                onInstallModule?.(mod);
+                setSelectedModule(mod);
+              }}
             />
           ))}
         </div>
       )}
+
+      <CreateModuleModal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        onSubmit={handleRegisterModule}
+      />
+
+      <ModuleDetailModal
+        module={selectedModule}
+        isOpen={selectedModule !== null}
+        onClose={() => setSelectedModule(null)}
+        modulesApi={modulesApi}
+        sitesApi={sitesApi}
+        onPurchased={(_siteId, moduleId) => {
+          const purchasedName =
+            selectedModule?.id === moduleId ? selectedModule.name : moduleId;
+          setStatusMessage(
+            `Módulo "${purchasedName}" activado en el sitio seleccionado.`,
+          );
+          void reload();
+        }}
+      />
     </section>
   );
 }

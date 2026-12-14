@@ -68,7 +68,9 @@ export function DashboardPage({
         ) : (
           <SitesView sitesApi={sitesApi} />
         ))}
-      {activeSection === 'catalog' && <CatalogView modulesApi={modulesApi} />}
+      {activeSection === 'catalog' && (
+        <CatalogView modulesApi={modulesApi} sitesApi={sitesApi} />
+      )}
       {activeSection === 'settings' && (
         <section aria-labelledby="settings-heading">
           <h2 id="settings-heading">Configuración de la cuenta</h2>
