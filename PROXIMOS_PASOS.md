@@ -9,7 +9,7 @@
 ## 📡 Telemetría Git (seguimiento manual; sincronización de hook pendiente)
 
 - **Rama activa:** `feature/PBI-007-detalle-modulo-compra`
-- **Último commit consolidado:** `cc2a17b — *feat(modules): implementar alta, detalle y compra por sitio*`
+- **Último commit consolidado:** `259d941 — *docs(PBI-007): documentar manifiestos y evidencia TDD*`
 - **Fecha de seguimiento:** 2026-12-14 (la rama aún no tiene commits propios)
 
 ---

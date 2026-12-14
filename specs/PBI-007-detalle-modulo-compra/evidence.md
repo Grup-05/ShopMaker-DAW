@@ -28,7 +28,7 @@
 | **CA-04** — Compra por sitio, titularidad, estados de error y reintento | `useModulePurchase.test.tsx` (3 tests), `ModuleDetailModal.test.tsx` (4 tests) | Verde |
 | **Integración de catálogo** | `CatalogView.test.tsx` (5 tests) | Verde |
 
-**Suite dirigida:** 5 archivos / 31 tests aprobados.  
+**Suite dirigida:** 5 archivos / 31 tests aprobados.
 **Suite completa:** 30 archivos / 155 tests aprobados.
 
 ## 4. Puertas locales de calidad

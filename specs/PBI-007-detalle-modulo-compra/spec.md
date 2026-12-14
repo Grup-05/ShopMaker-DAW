@@ -31,8 +31,8 @@ En `PBI-006` se implementó el escaparate preliminar de módulos (`CatalogView` 
 ## 2. Historias de usuario y flujos
 
 ### Historia principal
-**Como** usuario autenticado del CMS,  
-**quiero** registrar nuevos módulos en la tienda mediante manifiestos declarativos validados, consultar la ficha de detalle de cualquier módulo y realizar su compra/activación simulada para uno de mis sitios web,  
+**Como** usuario autenticado del CMS,
+**quiero** registrar nuevos módulos en la tienda mediante manifiestos declarativos validados, consultar la ficha de detalle de cualquier módulo y realizar su compra/activación simulada para uno de mis sitios web,
 **para** ampliar las capacidades de mis páginas sin modificar el núcleo del CMS.
 
 ### Flujo 1: Creación de un módulo en la tienda mediante manifiesto (`+ Añadir Módulo a la Tienda`)
