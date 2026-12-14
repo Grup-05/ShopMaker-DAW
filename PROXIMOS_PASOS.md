@@ -9,7 +9,7 @@
 ## 📡 Telemetría Git (seguimiento manual; sincronización de hook pendiente)
 
 - **Rama activa:** `feature/PBI-007-detalle-modulo-compra`
-- **Último commit consolidado:** `ff828e8 — *Merge pull request #83 from Grup-05/feature/PBI-008-editor-webs-borradores*`
+- **Último commit consolidado:** `7884083 — *docs(spec): especificar detalle de modulo y compra*`
 - **Fecha de seguimiento:** 2026-12-14 (la rama aún no tiene commits propios)
 
 ---
