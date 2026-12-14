@@ -6,11 +6,11 @@
 
 ---
 
-## 📡 Telemetría Git (Actualizada automáticamente por Pre-commit Hook)
+## 📡 Telemetría Git (seguimiento manual; sincronización de hook pendiente)
 
-- **Rama activa:** `feature/PBI-008-editor-webs-borradores`
-- **Último commit consolidado:** `1ae0fd2 — *chore(governance): sincronizar nucleo de gobernanza desde develop*`
-- **Fecha de última sincronización:** 2026-11-26 23:07
+- **Rama activa:** `feature/PBI-007-detalle-modulo-compra`
+- **Último commit consolidado:** `ff828e8 — *Merge pull request #83 from Grup-05/feature/PBI-008-editor-webs-borradores*`
+- **Fecha de seguimiento:** 2026-12-14 (la rama aún no tiene commits propios)
 
 ---
 
@@ -127,19 +127,14 @@ PBIs del Sprint S03:
 
 ---
 
-## 🎯 Próximo Paso Inmediato (Sprint S03)
+## 🎯 Próximo Paso Inmediato (PBI-007 · S03)
 
-1. **Día 1 — Extensión de contratos (`src/domain/ports/` en `PBI-008-T01` `#61`):**
-   - Ampliar `SitesApiPort` (`SiteBlockDto`, `SiteDraftDto`, lectura/guardado de bloques y publicación) y `ModulesApiPort` (`ModuleManifestDto`, registro de nuevos módulos y compra simulada por sitio).
-2. **Especificación SDD (`No-Spec-No-Code`):**
-   - `specs/PBI-008-editor-webs-borradores/` (`@FSolaje`, `#61`)
-   - `specs/PBI-007-detalle-modulo-compra/` (`@Tarrant15`, `#67`)
-   - `specs/PBI-009-previsualizacion-publicacion/` (`@Fernis23228`, `#73`)
-3. **Creación de ramas de trabajo desde `develop`:**
-   - `feature/PBI-008-editor-webs-borradores` (`@FSolaje`)
-   - `feature/PBI-007-detalle-modulo-compra` (`@Tarrant15`)
-   - `feature/PBI-009-previsualizacion-publicacion` (`@Fernis23228`)
-4. **Desarrollo paralelo con TDD y validación estática previa a cada PR (`bash scripts/github/pre-pr-gate.sh --pre-pr`).**
+- **Rama:** `feature/PBI-007-detalle-modulo-compra`, creada desde `develop` en `ff828e8`.
+- **Estado local:** T01–T06 implementadas/documentadas en el árbol de trabajo. Suite completa: 155/155 tests en 30 archivos; 31/31 pruebas dirigidas de PBI-007 y catálogo; typecheck, lint y build aprobados. E2E: 8/8 aprobados.
+- **T04/T05:** errores al consultar titularidad por sitio visibles y recuperables mediante reintento; se bloquea la compra hasta completar la consulta. Importación JSON validada y rechazo de versiones SemVer con ceros iniciales.
+- **T06:** esquema, evidencia TDD, guía funcional, changelog, matriz y backlog actualizados localmente.
+- **Pendiente:** puerta `pre-pr-gate.sh --pre-pr` (requiere árbol limpio y puede modificar el tablón), commits y PR.
+- **Gobernanza:** no hay commits ni PR. Esperar aprobación humana explícita antes de confirmar cambios; no publicar ni abrir PR sin autorización.
 
 ---
 
